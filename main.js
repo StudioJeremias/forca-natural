@@ -7,15 +7,6 @@ bg.onclick=()=>abre(!nav.classList.contains("ab"));$$(".nav__mobile a").forEach(
 const rola=()=>{const t=$(".topo").offsetHeight;nav.classList.toggle("on",scrollY>t*.6);$(".wa").classList.toggle("off",scrollY<t*.8)};addEventListener("scroll",rola,{passive:true});rola();
 // entradas
 const io=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.2,rootMargin:"0px 0px -6% 0px"});$$("[data-v]").forEach(e=>io.observe(e));
-// desculpas: escolheu, ele descruza os braços e ergue a barra; tocar de novo cruza
-const D={tempo:["A porta abre às 6h e só fecha às 21h30. Dá para vir antes ou depois do trabalho.","Eu dizia que faltava tempo, mas vi que vocês abrem das 6h às 21h30."],
-semana:["Agora tem treino aos sábados, das 10h às 14h.","Trabalho a semana toda e quero treinar no sábado, das 10h às 14h."],
-nunca:["Todo mundo teve um primeiro dia. Conte na mensagem que é o seu.","Nunca treinei e quero combinar o meu primeiro dia."],
-parei:["Recomece com a carga de hoje, não com a de antigamente.","Parei de treinar faz tempo e quero voltar."],
-so:["Marque aquele parceiro e venham juntos.","Quero ir com alguém para treinar junto."]};
-const b1=$(".b1"),os=$$("[data-o]"),env=$("[data-envia]"),resp=$("[data-resp]"),INI=resp.textContent;liga(env,OLA);
-os.forEach(b=>b.onclick=()=>{const on=b.getAttribute("aria-pressed")!="true",ja=b1.classList.contains("lev");os.forEach(x=>x.setAttribute("aria-pressed",x==b&&on));b1.classList.remove("rep");b1.classList.toggle("lev",on);
-if(on&&ja){b1.getBoundingClientRect();b1.classList.add("rep")}resp.textContent=on?D[b.dataset.o][0]:INI;liga(env,on?`Olá! Vi o site da Força Natural e descruzei os braços. ${D[b.dataset.o][1]} Como funciona?`:OLA)});
 // horário de Manhuaçu, com o de Natal e Ano-Novo publicado pela academia
 const SEM=[[],[[6,21.5]],[[6,21.5]],[[6,21.5]],[[6,21.5]],[[6,21.5]],[[10,14]]],X={"2026-12-24":[[6,12]],"2026-12-25":[],"2026-12-26":[],"2026-12-28":[[6,10],[16,20]],"2026-12-29":[[6,10],[16,20]],"2026-12-30":[[6,10],[16,20]],"2026-12-31":[[9,12]],"2027-01-01":[],"2027-01-02":[]};
 const NM=["domingo","segunda","terça","quarta","quinta","sexta","sábado"],hh=v=>`${v|0}h${v%1?"30":""}`,dia=(s,n)=>{const d=new Date(s+"T12:00Z");d.setUTCDate(d.getUTCDate()+n);return[d.toISOString().slice(0,10),d.getUTCDay()]},faixas=([s,w])=>X[s]||SEM[w];
