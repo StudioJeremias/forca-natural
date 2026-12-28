@@ -54,3 +54,4 @@ blockquote p{font:400 clamp(36px,5.3vw,72px)/1.1 Righteous,sans-serif;text-wrap:
 .js .nav__l,.js .nav__b,.js .nav__burger{animation:surge .5s 1.9s both}@keyframes surge{0%{opacity:0}}
 @media(max-width:900px){.agora{font-size:17px}}
 @media(max-width:400px){.topo__t .btn{padding-inline:12px;font-size:17px}h1{font-size:32px}}
+h2 span{padding-top:.24em;margin-top:-.24em}
